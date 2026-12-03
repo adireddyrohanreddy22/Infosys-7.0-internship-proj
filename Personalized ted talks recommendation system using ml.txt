@@ -1,0 +1,148 @@
+meeting: https://meet.google.com/xsa-ojkz-iih
+
+https://www.geeksforgeeks.org/machine-learning/ted-talks-recommendation-system-with-machine-learning/
+
+
+Datasets : 
+
+1. 20221013_ted_talks.csv
+2. data.csv
+3. ted.csv
+4. ted_main.csv
+5. ted_main_v2.csv
+6. ted_talks.csv
+7. ted_talks_en.csv, ted_talks_en_cleaned.csv
+
+
+lib :
+
+1. numpy- numerical operations
+2. pandas- create dataframes
+3. matplotlib.pyplot- visualization
+4. nltk- perfrom txt processing on raw text data
+5. scipy.stats- pearson correlation
+6. nltk.corpus- stopwords
+7. sklearn.feature_extraction.text- tfidvectors
+8. sklearn.metrics.pairwise- cosine similarity
+
+
+#16/10/2026
+
+Content-Based TED Talks Recommendation Engine
+1. Recommendation Approach
+- We are using Content-Based Filtering.
+- It recommends TED Talks based on the similarity of their content.
+- If a user likes one TED Talk, the system finds other talks with similar topics/content.
+
+2. Relevant Columns
+Column	        Use
+title	        Main information about the talk
+topics	        Most important for identifying subject
+description	Describes the talk content
+transcript	Detailed content of the talk
+occupations	Helps understand speaker/domain
+speaker_1	Can provide speaker-related context
+
+
+Most important: title + topics + description + transcript
+We can combine these into one column:
+combined_text = title + topics + description + transcript
+
+3. Columns Not Directly Needed
+- talk_id → identification only
+- url → link only
+- views → popularity, not content similarity
+- comments → engagement
+- duration → optional filtering
+- recorded_date, published_date → temporal analysis
+- event → optional
+- related_talks → useful for evaluation, but not primary input
+
+4. Missing Values
+For relevant text columns:
+- Missing title → remove the record because title is essential.
+- Missing topics → replace with empty text or "Unknown".
+- Missing description → replace with empty text.
+- Missing transcript → replace with empty text.
+- Missing occupations → replace with "Unknown".
+Important: Don't blindly delete rows because a transcript is missing. If the talk has title + topics + description, it can still be recommended.
+
+5. Text Pre-processing
+Before TF-IDF:
+1. Convert text to lowercase
+2. Remove URLs
+3. Remove HTML tags
+4. Remove punctuation
+5. Remove unnecessary numbers
+6. Remove extra spaces
+7. Remove stopwords
+8. Optional: stemming/lemmatization
+Example:
+"How AI is Changing the World!"
+             ↓
+"ai changing world"
+
+6. TF-IDF Vectorization
+
+TF-IDF = Term Frequency–Inverse Document Frequency
+It converts text into numerical vectors.
+- TF → how frequently a word occurs in a document.
+- IDF → gives lower importance to words occurring in many documents.
+- Important/unique words get higher weights.
+TED Talk Text
+      ↓
+Text Pre-processing
+      ↓
+TF-IDF Vectorization
+      ↓
+Numerical Vectors
+
+
+7. Recommendation Process
+
+User selects a TED Talk
+          ↓
+Get its combined_text
+          ↓
+TF-IDF Vector
+          ↓
+Compare with all other TED Talk vectors
+          ↓
+Calculate Cosine Similarity
+          ↓
+Rank similar talks
+          ↓
+Top N Recommended TED Talks
+
+8. Why Cosine Similarity?
+Cosine similarity measures how similar two TF-IDF vectors are.
+- 1 → highly similar
+- 0 → no similarity
+So, the talks with the highest cosine similarity become recommendations.
+
+9. Main Columns for Our Model
+Primary:
+title, topics, description, transcript
+Secondary/optional:
+occupations, speaker_1
+Final combined feature:
+title + topics + description + transcript
+
+10. One-Line Explanation for Class
+“We are build a content-based recommendation system where the title, topics, description, and transcript of TED Talks are preprocessed, converted into TF-IDF vectors, and compared using cosine similarity to recommend talks with similar content.”
+
+TED Talks Dataset
+       ↓
+Select Relevant Columns
+       ↓
+Handle Missing Values
+       ↓
+Text Preprocessing
+       ↓
+Combined Text
+       ↓
+TF-IDF
+       ↓
+Cosine Similarity
+       ↓
+Top 10 Similar TED Talks
