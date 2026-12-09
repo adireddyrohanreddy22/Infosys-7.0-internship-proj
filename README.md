@@ -205,6 +205,6 @@ The Personalized TED Talks Recommendation System demonstrates how Machine Learni
 
 ## Author
 
-**Rohan Reddy**  
+**Adireddy Rohan Reddy**  
 M.Sc. Data Science  
 REVA University
